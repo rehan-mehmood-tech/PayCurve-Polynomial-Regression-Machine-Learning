@@ -1,5 +1,6 @@
 """Exercise the running Streamlit and FastAPI applications in Chromium."""
 
+import base64
 import os
 from pathlib import Path
 
@@ -55,11 +56,23 @@ def snapshot(page, name):
 
 
 def scroll_top(frame):
-    frame.locator("body").evaluate("() => window.scrollTo({top: 0, behavior: 'instant'})")
+    frame.locator(".app-shell").evaluate("(shell) => shell.scrollTo({top: 0, behavior: 'instant'})")
 
 
 def desktop_checks(page, frame, api):
     expect(frame.get_by_text("Backend connected", exact=True)).to_be_visible(timeout=80_000)
+    expect(page).to_have_title("PayCurve | Salary Intelligence")
+    for icon in (page.locator('head link[rel~="icon"]').last, frame.locator('head link[rel~="icon"]').last):
+        url = icon.evaluate("(element) => element.href")
+        if url.startswith("data:image/svg+xml;base64,"):
+            svg = base64.b64decode(url.split(",", 1)[1]).decode()
+        else:
+            response = page.request.get(url)
+            assert response.ok, url
+            svg = response.text()
+        assert 'viewBox="0 0 44 44"' in svg
+    if os.environ.get("PAYCURVE_TEST_DARK_HOST") == "1":
+        expect(frame.locator("body")).to_have_css("background-color", "rgb(14, 17, 23)")
     expect(frame.get_by_text("6,698", exact=True)).to_be_visible()
     expect(frame.locator(".recharts-bar-rectangle path").first).to_be_visible()
     snapshot(page, PAGES[0][2])
@@ -162,35 +175,88 @@ def responsive_checks(page, frame):
         expect(page.locator(FRAME)).to_have_css("height", f"{height}px")
         for name, heading, _ in PAGES:
             navigate(frame, name, heading, width <= 1024)
+            if name == "Career Growth":
+                expect(frame.locator(".scenario-card")).to_have_count(3)
+            if name == "Role Explorer":
+                expect(frame.locator(".role-hero")).to_be_visible()
+            expect(frame.locator(".app-shell")).to_have_css("background-color", "rgb(247, 249, 252)")
+            expect(frame.get_by_role("heading", level=1)).to_have_css("color", "rgb(20, 37, 61)")
             frame.locator("body").evaluate("() => document.fonts.ready")
-            dimensions = frame.locator("body").evaluate("""() => ({
-                width: document.documentElement.clientWidth,
-                scrollWidth: document.documentElement.scrollWidth,
-                height: document.documentElement.scrollHeight,
+            dimensions = frame.locator(".app-shell").evaluate("""(shell) => ({
+                width: shell.clientWidth,
+                scrollWidth: shell.scrollWidth,
+                height: shell.scrollHeight,
                 viewport: window.innerHeight
             })""")
             assert dimensions["scrollWidth"] <= dimensions["width"] + 1, (width, height, name, dimensions)
             assert dimensions["viewport"] == height, (width, height, name, dimensions)
             assert page.evaluate("document.scrollingElement.scrollHeight === window.innerHeight"), (width, height)
             if dimensions["height"] > height:
-                frame.locator("body").evaluate("() => window.scrollTo({top: 100, behavior: 'instant'})")
-                assert frame.locator("body").evaluate("() => window.scrollY") > 0
+                frame.locator(".app-shell").evaluate("""(shell) => new Promise((resolve) => {
+                    requestAnimationFrame(() => {
+                        shell.scrollTo({top: shell.scrollHeight, behavior: 'instant'});
+                        requestAnimationFrame(resolve);
+                    });
+                })""")
+                remaining = frame.locator(".app-shell").evaluate(
+                    "(shell) => shell.scrollHeight - shell.clientHeight - shell.scrollTop"
+                )
+                assert abs(remaining) <= 2, (width, height, name, remaining)
+                assert abs(frame.locator(".topbar").evaluate("(bar) => bar.getBoundingClientRect().top")) <= 1
         if width == 390:
             navigate(frame, *PAGES[1][:2], small=True)
             snapshot(page, "mobile")
         print(f"Verified six pages at {width} × {height}")
 
 
+def input_scroll_checks(browser, page, frame):
+    page.set_viewport_size({"width": 1440, "height": 900})
+    navigate(frame, *PAGES[0][:2])
+    page.mouse.move(270, 500)
+    page.mouse.wheel(0, 500)
+    wait_for_scroll(page)
+    mobile = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True)
+    app = open_app(mobile)
+    expect(app.get_by_text("Backend connected", exact=True)).to_be_visible()
+    app.get_by_role("button", name="Open navigation").tap()
+    app.get_by_role("navigation").get_by_role("button", name="Salary Predictor").tap()
+    app.locator("#role").tap()
+    app.get_by_role("textbox", name="Search job titles").fill("Data Analyst")
+    app.locator(".search-options").get_by_role("button", name="Data Analyst", exact=True).tap()
+    expect(app.locator("#role")).to_contain_text("Data Analyst")
+    touch = mobile.context.new_cdp_session(mobile)
+    touch.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": 8, "y": 650}]})
+    for y in (600, 550, 500, 450, 350, 250):
+        touch.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": 8, "y": y}]})
+    touch.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    wait_for_scroll(mobile)
+    mobile.close()
+    print("Desktop wheel, mobile drawer and dropdown taps, and mobile swipe passed.")
+
+
+def wait_for_scroll(page):
+    page.wait_for_function(
+        "(selector) => document.querySelector(selector).contentDocument.querySelector('.app-shell').scrollTop > 0",
+        arg=FRAME,
+        timeout=5_000,
+    )
+    assert page.evaluate("window.scrollY") == 0
+
+
 def main():
     launch = {"channel": os.environ["PAYCURVE_BROWSER_CHANNEL"]} if "PAYCURVE_BROWSER_CHANNEL" in os.environ else {}
     with sync_playwright() as playwright, httpx.Client(base_url=API) as api:
         with playwright.chromium.launch(**launch) as browser:
-            page = browser.new_page(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+            page = browser.new_page(
+                viewport={"width": 1440, "height": 900}, device_scale_factor=1,
+                color_scheme=os.environ.get("PAYCURVE_TEST_COLOR_SCHEME", "light"),
+            )
             errors = []
             record_errors(page, errors)
             frame = open_app(page)
             desktop_checks(page, frame, api)
             responsive_checks(page, frame)
+            input_scroll_checks(browser, page, frame)
             if OFFLINE:
                 offline_page = browser.new_page()
                 record_errors(offline_page, errors)

@@ -10,7 +10,7 @@
   --background: #f7f9fc;
   --text: #1a2940;
   --secondary: #68788e;
-  --muted: #94a1b2;
+  --muted: #5f7086;
   --border: #e5eaf1;
   --green: #16845b;
   --amber: #c78a26;
@@ -22,6 +22,7 @@
     scrollbar-color: #c9d3df transparent;
   }
   html {
+    color-scheme: light;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background: var(--background);
@@ -51,7 +52,13 @@
 }
 
 .app-shell {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  /* Streamlit sets the iframe body's colors from the host theme. */
+  background: var(--background);
+  color: var(--text);
   display: flex;
 }
 .sidebar {
@@ -163,6 +170,8 @@
   padding-top: 8px;
 }
 .app-column {
+  align-self: flex-start;
+  min-height: 100%;
   min-width: 0;
   width: calc(100% - 248px);
   margin-left: 248px;
@@ -245,13 +254,6 @@
   max-width: 1720px;
   margin: auto;
   padding: 30px 32px 42px;
-  animation: page-in 0.25s ease both;
-}
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
 }
 .page-header {
   display: flex;
@@ -1168,6 +1170,7 @@
   font-family: ui-monospace, monospace;
   font-size: clamp(14px, 1.5vw, 19px);
   margin-top: 8px;
+  overflow-wrap: anywhere;
 }
 .formula-card small {
   color: var(--muted);
@@ -1291,6 +1294,7 @@
   }
 }
 @media (max-width: 1024px) {
+  .app-shell:has(.sidebar.is-open) { overflow-y: hidden; }
   .sidebar {
     transform: translateX(-100%);
     visibility: hidden;
@@ -1300,6 +1304,7 @@
   .sidebar.is-open {
     transform: translateX(0);
     visibility: visible;
+    overscroll-behavior-y: contain;
   }
   .drawer-backdrop {
     position: fixed;

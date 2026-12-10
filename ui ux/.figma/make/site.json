@@ -1,5 +1,6 @@
 {
-  "title": "PayCurve · Salary Intelligence",
+  "title": "PayCurve | Salary Intelligence",
+  "icons": { "icon": "/favicon.svg" },
   "description": "Estimate compensation, compare historical salary records, and review the PayCurve model evaluation.",
   "robots": {
     "index": false

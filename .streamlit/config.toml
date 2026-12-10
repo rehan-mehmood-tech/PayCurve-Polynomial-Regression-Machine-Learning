@@ -6,3 +6,10 @@ toolbarMode = "minimal"
 
 [server]
 headless = true
+
+[theme]
+base = "light"
+primaryColor = "#173B70"
+backgroundColor = "#F7F9FC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1A2940"

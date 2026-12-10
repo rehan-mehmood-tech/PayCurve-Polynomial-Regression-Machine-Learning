@@ -19,13 +19,14 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [dialogKind, setDialogKind] = useState<"dataset" | "help">("help");
   const dialog = useRef<HTMLDialogElement>(null);
+  const shell = useRef<HTMLDivElement>(null);
   const { data, connection, message, retry } = usePayCurve();
   const Page = pages[page];
 
   useEffect(() => {
     const onHashChange = () => {
       setPage(pageFromHash());
-      window.scrollTo(0, 0);
+      shell.current?.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
@@ -43,7 +44,7 @@ export default function App() {
   const navigate = (next: PageId) => {
     window.location.hash = `/${next}`;
     setPage(next);
-    window.scrollTo(0, 0);
+    shell.current?.scrollTo(0, 0);
   };
   const openInfo = (kind: "dataset" | "help") => {
     setDialogKind(kind);
@@ -51,7 +52,7 @@ export default function App() {
   };
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" ref={shell}>
       <Sidebar current={page} onNavigate={navigate} open={drawerOpen}
         onClose={() => setDrawerOpen(false)} onDataset={() => openInfo("dataset")} />
       <div className="app-column">

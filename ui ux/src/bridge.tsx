@@ -61,7 +61,6 @@ if (window.parent !== window) {
     sendNext();
   });
   Streamlit.setComponentReady();
-  Streamlit.setFrameHeight(640);
 }
 
 function request<K extends keyof Actions>(action: K, payload: Actions[K][0]): Promise<Actions[K][1]> {

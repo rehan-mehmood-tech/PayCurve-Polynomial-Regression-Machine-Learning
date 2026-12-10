@@ -75,7 +75,12 @@ def respond(action):
         return {"id": request_id, "error": "PayCurve could not reach the backend.", "unavailable": True}
 
 
-st.set_page_config(page_title="PayCurve · Salary Intelligence", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(
+    page_title="PayCurve | Salary Intelligence",
+    page_icon=BUNDLE / "favicon.svg",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
 
 if not (BUNDLE / "index.html").is_file():
     st.error("The PayCurve React bundle is missing. Build it from the ui ux directory.")
@@ -87,7 +92,11 @@ st.html("""
   [data-testid="stMainBlockContainer"] { padding: 0; max-width: none; }
   section[data-testid="stMain"] { overflow: hidden; }
   [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] { gap: 0; }
-  .st-key-paycurve iframe { display: block; width: 100%; height: 100dvh !important; border: 0; }
+  .st-key-paycurve { min-width: 0; min-height: 0; background: #f7f9fc; }
+  .st-key-paycurve iframe {
+    display: block; width: 100%; height: 100vh !important;
+    height: 100dvh !important; border: 0; background: #f7f9fc;
+  }
 </style>
 """)
 
