@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+Salary_Data.csv -text
+*.pkl binary
+*.woff2 binary
+frontend/dist/.vite/license.md whitespace=-blank-at-eol

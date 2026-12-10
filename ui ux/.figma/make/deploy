@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+pnpm run build --outDir dist
+figma make deploy --build-dir dist

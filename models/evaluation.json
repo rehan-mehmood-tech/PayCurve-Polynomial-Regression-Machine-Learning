@@ -1,0 +1,2170 @@
+{
+  "algorithm": "Polynomial Regression",
+  "polynomial_degree": 3,
+  "prediction_target": "Salary",
+  "input_features": 5,
+  "expanded_features": 56,
+  "include_bias": true,
+  "sklearn_version": "1.6.1",
+  "options": {
+    "gender": [
+      "Female",
+      "Male",
+      "Other"
+    ],
+    "education_level": [
+      "Bachelor's",
+      "Bachelor's Degree",
+      "High School",
+      "Master's",
+      "Master's Degree",
+      "PhD",
+      "phD"
+    ],
+    "job_title": [
+      "Account Manager",
+      "Accountant",
+      "Administrative Assistant",
+      "Back end Developer",
+      "Business Analyst",
+      "Business Development Manager",
+      "Business Intelligence Analyst",
+      "CEO",
+      "Chief Data Officer",
+      "Chief Technology Officer",
+      "Content Marketing Manager",
+      "Copywriter",
+      "Creative Director",
+      "Customer Service Manager",
+      "Customer Service Rep",
+      "Customer Service Representative",
+      "Customer Success Manager",
+      "Customer Success Rep",
+      "Data Analyst",
+      "Data Entry Clerk",
+      "Data Scientist",
+      "Delivery Driver",
+      "Digital Content Producer",
+      "Digital Marketing Manager",
+      "Digital Marketing Specialist",
+      "Director",
+      "Director of Business Development",
+      "Director of Data Science",
+      "Director of Engineering",
+      "Director of Finance",
+      "Director of HR",
+      "Director of Human Capital",
+      "Director of Human Resources",
+      "Director of Marketing",
+      "Director of Operations",
+      "Director of Product Management",
+      "Director of Sales",
+      "Director of Sales and Marketing",
+      "Event Coordinator",
+      "Financial Advisor",
+      "Financial Analyst",
+      "Financial Manager",
+      "Front end Developer",
+      "Front End Developer",
+      "Full Stack Engineer",
+      "Graphic Designer",
+      "Help Desk Analyst",
+      "HR Generalist",
+      "HR Manager",
+      "Human Resources Coordinator",
+      "Human Resources Director",
+      "Human Resources Manager",
+      "IT Manager",
+      "IT Support",
+      "IT Support Specialist",
+      "Junior Account Manager",
+      "Junior Accountant",
+      "Junior Advertising Coordinator",
+      "Junior Business Analyst",
+      "Junior Business Development Associate",
+      "Junior Business Operations Analyst",
+      "Junior Copywriter",
+      "Junior Customer Support Specialist",
+      "Junior Data Analyst",
+      "Junior Data Scientist",
+      "Junior Designer",
+      "Junior Developer",
+      "Junior Financial Advisor",
+      "Junior Financial Analyst",
+      "Junior HR Coordinator",
+      "Junior HR Generalist",
+      "Junior Marketing Analyst",
+      "Junior Marketing Coordinator",
+      "Junior Marketing Manager",
+      "Junior Marketing Specialist",
+      "Junior Operations Analyst",
+      "Junior Operations Coordinator",
+      "Junior Operations Manager",
+      "Junior Product Manager",
+      "Junior Project Manager",
+      "Junior Recruiter",
+      "Junior Research Scientist",
+      "Junior Sales Associate",
+      "Junior Sales Representative",
+      "Junior Social Media Manager",
+      "Junior Social Media Specialist",
+      "Junior Software Developer",
+      "Junior Software Engineer",
+      "Junior UX Designer",
+      "Junior Web Designer",
+      "Junior Web Developer",
+      "Juniour HR Coordinator",
+      "Juniour HR Generalist",
+      "Marketing Analyst",
+      "Marketing Coordinator",
+      "Marketing Director",
+      "Marketing Manager",
+      "Marketing Specialist",
+      "Network Engineer",
+      "Office Manager",
+      "Operations Analyst",
+      "Operations Director",
+      "Operations Manager",
+      "Principal Engineer",
+      "Principal Scientist",
+      "Product Designer",
+      "Product Manager",
+      "Product Marketing Manager",
+      "Project Engineer",
+      "Project Manager",
+      "Public Relations Manager",
+      "Receptionist",
+      "Recruiter",
+      "Research Director",
+      "Research Scientist",
+      "Sales Associate",
+      "Sales Director",
+      "Sales Executive",
+      "Sales Manager",
+      "Sales Operations Manager",
+      "Sales Representative",
+      "Senior Account Executive",
+      "Senior Account Manager",
+      "Senior Accountant",
+      "Senior Business Analyst",
+      "Senior Business Development Manager",
+      "Senior Consultant",
+      "Senior Data Analyst",
+      "Senior Data Engineer",
+      "Senior Data Scientist",
+      "Senior Engineer",
+      "Senior Financial Advisor",
+      "Senior Financial Analyst",
+      "Senior Financial Manager",
+      "Senior Graphic Designer",
+      "Senior HR Generalist",
+      "Senior HR Manager",
+      "Senior HR Specialist",
+      "Senior Human Resources Coordinator",
+      "Senior Human Resources Manager",
+      "Senior Human Resources Specialist",
+      "Senior IT Consultant",
+      "Senior IT Project Manager",
+      "Senior IT Support Specialist",
+      "Senior Manager",
+      "Senior Marketing Analyst",
+      "Senior Marketing Coordinator",
+      "Senior Marketing Director",
+      "Senior Marketing Manager",
+      "Senior Marketing Specialist",
+      "Senior Operations Analyst",
+      "Senior Operations Coordinator",
+      "Senior Operations Manager",
+      "Senior Product Designer",
+      "Senior Product Development Manager",
+      "Senior Product Manager",
+      "Senior Product Marketing Manager",
+      "Senior Project Coordinator",
+      "Senior Project Engineer",
+      "Senior Project Manager",
+      "Senior Quality Assurance Analyst",
+      "Senior Research Scientist",
+      "Senior Researcher",
+      "Senior Sales Manager",
+      "Senior Sales Representative",
+      "Senior Scientist",
+      "Senior Software Architect",
+      "Senior Software Developer",
+      "Senior Software Engineer",
+      "Senior Training Specialist",
+      "Senior UX Designer",
+      "Social Media Man",
+      "Social Media Manager",
+      "Social Media Specialist",
+      "Software Developer",
+      "Software Engineer",
+      "Software Engineer Manager",
+      "Software Manager",
+      "Software Project Manager",
+      "Strategy Consultant",
+      "Supply Chain Analyst",
+      "Supply Chain Manager",
+      "Technical Recruiter",
+      "Technical Support Specialist",
+      "Technical Writer",
+      "Training Specialist",
+      "UX Designer",
+      "UX Researcher",
+      "VP of Finance",
+      "VP of Operations",
+      "Web Developer"
+    ],
+    "age_range": [
+      21.0,
+      62.0
+    ],
+    "experience_range": [
+      0.0,
+      34.0
+    ]
+  },
+  "metrics": {
+    "r2": 0.782197915841091,
+    "mae": 17495.217180639615,
+    "rmse": 24298.775045536066,
+    "training_samples": 1448,
+    "test_samples": 339
+  },
+  "evaluation_protocol": "Seed 42 grouped holdout by all five profile fields after dropping incomplete and exact duplicate rows. Categories absent from the initial training partition are represented by moving whole profile groups. Encoders and polynomial expansion are fitted on training rows.",
+  "evaluation_points": [
+    {
+      "actual": 125000.0,
+      "predicted": 133603.46726062545,
+      "residual": -8603.467260625446
+    },
+    {
+      "actual": 60000.0,
+      "predicted": 98266.60140387597,
+      "residual": -38266.601403875975
+    },
+    {
+      "actual": 90000.0,
+      "predicted": 88116.04733522213,
+      "residual": 1883.9526647778694
+    },
+    {
+      "actual": 75000.0,
+      "predicted": 71416.62282539043,
+      "residual": 3583.3771746095736
+    },
+    {
+      "actual": 105000.0,
+      "predicted": 96295.3577914692,
+      "residual": 8704.6422085308
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 182394.95226861327,
+      "residual": -2394.9522686132696
+    },
+    {
+      "actual": 90000.0,
+      "predicted": 131516.67906122957,
+      "residual": -41516.67906122957
+    },
+    {
+      "actual": 45000.0,
+      "predicted": 82528.0901185777,
+      "residual": -37528.090118577704
+    },
+    {
+      "actual": 150000.0,
+      "predicted": 164873.6824766409,
+      "residual": -14873.682476640912
+    },
+    {
+      "actual": 65000.0,
+      "predicted": 100027.99939070665,
+      "residual": -35027.99939070665
+    },
+    {
+      "actual": 160000.0,
+      "predicted": 130467.71986169461,
+      "residual": 29532.28013830539
+    },
+    {
+      "actual": 45000.0,
+      "predicted": 78057.59772260161,
+      "residual": -33057.59772260161
+    },
+    {
+      "actual": 95000.0,
+      "predicted": 91154.07820826466,
+      "residual": 3845.921791735338
+    },
+    {
+      "actual": 80000.0,
+      "predicted": 130675.45853079972,
+      "residual": -50675.45853079972
+    },
+    {
+      "actual": 140000.0,
+      "predicted": 160267.45517195272,
+      "residual": -20267.455171952723
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 51805.240426120115,
+      "residual": -1805.2404261201154
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 95876.95402131439,
+      "residual": -40876.95402131439
+    },
+    {
+      "actual": 110000.0,
+      "predicted": 137349.8651328811,
+      "residual": -27349.865132881096
+    },
+    {
+      "actual": 80000.0,
+      "predicted": 91112.98333841376,
+      "residual": -11112.98333841376
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 57562.98807840678,
+      "residual": -7562.988078406779
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 169853.97728691832,
+      "residual": 10146.022713081678
+    },
+    {
+      "actual": 140000.0,
+      "predicted": 171383.56718650996,
+      "residual": -31383.567186509958
+    },
+    {
+      "actual": 95000.0,
+      "predicted": 88472.90974637563,
+      "residual": 6527.090253624367
+    },
+    {
+      "actual": 95000.0,
+      "predicted": 99067.27849627519,
+      "residual": -4067.2784962751903
+    },
+    {
+      "actual": 170000.0,
+      "predicted": 177006.95383385033,
+      "residual": -7006.9538338503335
+    },
+    {
+      "actual": 85000.0,
+      "predicted": 104732.95743570011,
+      "residual": -19732.95743570011
+    },
+    {
+      "actual": 160000.0,
+      "predicted": 165021.79075153987,
+      "residual": -5021.790751539869
+    },
+    {
+      "actual": 120000.0,
+      "predicted": 106776.86306222738,
+      "residual": 13223.136937772622
+    },
+    {
+      "actual": 150000.0,
+      "predicted": 175148.48591654492,
+      "residual": -25148.485916544916
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 51478.76623366517,
+      "residual": -1478.7662336651701
+    },
+    {
+      "actual": 120000.0,
+      "predicted": 107132.76498382259,
+      "residual": 12867.235016177408
+    },
+    {
+      "actual": 95000.0,
+      "predicted": 98137.91090272996,
+      "residual": -3137.9109027299564
+    },
+    {
+      "actual": 40000.0,
+      "predicted": 41964.166547200875,
+      "residual": -1964.1665472008754
+    },
+    {
+      "actual": 160000.0,
+      "predicted": 166363.93780173338,
+      "residual": -6363.93780173338
+    },
+    {
+      "actual": 170000.0,
+      "predicted": 175859.56285883882,
+      "residual": -5859.562858838821
+    },
+    {
+      "actual": 60000.0,
+      "predicted": 56752.210211766185,
+      "residual": 3247.7897882338148
+    },
+    {
+      "actual": 130000.0,
+      "predicted": 118508.87981298403,
+      "residual": 11491.120187015971
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 184170.04006623267,
+      "residual": -4170.040066232672
+    },
+    {
+      "actual": 40000.0,
+      "predicted": 37126.70648205909,
+      "residual": 2873.2935179409105
+    },
+    {
+      "actual": 70000.0,
+      "predicted": 58904.38759068097,
+      "residual": 11095.61240931903
+    },
+    {
+      "actual": 40000.0,
+      "predicted": 30617.90448410879,
+      "residual": 9382.095515891211
+    },
+    {
+      "actual": 150000.0,
+      "predicted": 149248.57123602997,
+      "residual": 751.4287639700342
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 45064.043638685485,
+      "residual": 9935.956361314515
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 41246.85765050468,
+      "residual": 8753.14234949532
+    },
+    {
+      "actual": 60000.0,
+      "predicted": 54372.123555381084,
+      "residual": 5627.876444618916
+    },
+    {
+      "actual": 40000.0,
+      "predicted": 37265.41560858837,
+      "residual": 2734.5843914116267
+    },
+    {
+      "actual": 70000.0,
+      "predicted": 70212.96228625742,
+      "residual": -212.96228625741787
+    },
+    {
+      "actual": 35000.0,
+      "predicted": 25639.126740155974,
+      "residual": 9360.873259844026
+    },
+    {
+      "actual": 110000.0,
+      "predicted": 60424.08391646901,
+      "residual": 49575.91608353099
+    },
+    {
+      "actual": 130000.0,
+      "predicted": 57724.14203351713,
+      "residual": 72275.85796648287
+    },
+    {
+      "actual": 145000.0,
+      "predicted": 91793.76734674699,
+      "residual": 53206.23265325301
+    },
+    {
+      "actual": 140000.0,
+      "predicted": 94320.34147384018,
+      "residual": 45679.65852615982
+    },
+    {
+      "actual": 190000.0,
+      "predicted": 132872.82087664655,
+      "residual": 57127.179123353446
+    },
+    {
+      "actual": 90000.0,
+      "predicted": 72448.23962571006,
+      "residual": 17551.760374289937
+    },
+    {
+      "actual": 140000.0,
+      "predicted": 113656.86728430819,
+      "residual": 26343.132715691812
+    },
+    {
+      "actual": 196000.0,
+      "predicted": 159784.95729935588,
+      "residual": 36215.04270064412
+    },
+    {
+      "actual": 95000.0,
+      "predicted": 82667.63946720632,
+      "residual": 12332.360532793682
+    },
+    {
+      "actual": 193000.0,
+      "predicted": 174608.0294298611,
+      "residual": 18391.97057013889
+    },
+    {
+      "actual": 175000.0,
+      "predicted": 130883.34019752312,
+      "residual": 44116.659802476875
+    },
+    {
+      "actual": 185000.0,
+      "predicted": 124652.67749268026,
+      "residual": 60347.32250731974
+    },
+    {
+      "actual": 195000.0,
+      "predicted": 165865.3799719077,
+      "residual": 29134.620028092293
+    },
+    {
+      "actual": 175000.0,
+      "predicted": 126773.81108986563,
+      "residual": 48226.18891013437
+    },
+    {
+      "actual": 95000.0,
+      "predicted": 72448.23962571006,
+      "residual": 22551.760374289937
+    },
+    {
+      "actual": 90000.0,
+      "predicted": 82667.63946720632,
+      "residual": 7332.360532793682
+    },
+    {
+      "actual": 170000.0,
+      "predicted": 130883.34019752312,
+      "residual": 39116.659802476875
+    },
+    {
+      "actual": 125000.0,
+      "predicted": 126239.5894396957,
+      "residual": -1239.589439695701
+    },
+    {
+      "actual": 170000.0,
+      "predicted": 123006.0778193411,
+      "residual": 46993.922180658905
+    },
+    {
+      "actual": 92000.0,
+      "predicted": 82667.63946720632,
+      "residual": 9332.360532793682
+    },
+    {
+      "actual": 92000.0,
+      "predicted": 72448.23962571006,
+      "residual": 19551.760374289937
+    },
+    {
+      "actual": 195000.0,
+      "predicted": 121634.18093277677,
+      "residual": 73365.81906722323
+    },
+    {
+      "actual": 165000.0,
+      "predicted": 91627.27947674436,
+      "residual": 73372.72052325564
+    },
+    {
+      "actual": 198000.0,
+      "predicted": 166497.69224083633,
+      "residual": 31502.30775916367
+    },
+    {
+      "actual": 150000.0,
+      "predicted": 77122.47189857042,
+      "residual": 72877.52810142958
+    },
+    {
+      "actual": 170000.0,
+      "predicted": 91627.27947674436,
+      "residual": 78372.72052325564
+    },
+    {
+      "actual": 160000.0,
+      "predicted": 113656.86728430819,
+      "residual": 46343.13271569181
+    },
+    {
+      "actual": 170000.0,
+      "predicted": 124652.67749268026,
+      "residual": 45347.32250731974
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 132872.82087664655,
+      "residual": 47127.179123353446
+    },
+    {
+      "actual": 190000.0,
+      "predicted": 159784.95729935588,
+      "residual": 30215.042700644117
+    },
+    {
+      "actual": 120000.0,
+      "predicted": 133743.0769941879,
+      "residual": -13743.076994187897
+    },
+    {
+      "actual": 150000.0,
+      "predicted": 126773.81108986563,
+      "residual": 23226.18891013437
+    },
+    {
+      "actual": 130000.0,
+      "predicted": 153567.55288003455,
+      "residual": -23567.55288003455
+    },
+    {
+      "actual": 155000.0,
+      "predicted": 126773.81108986563,
+      "residual": 28226.18891013437
+    },
+    {
+      "actual": 125000.0,
+      "predicted": 133743.0769941879,
+      "residual": -8743.076994187897
+    },
+    {
+      "actual": 110000.0,
+      "predicted": 111794.46433189954,
+      "residual": -1794.4643318995368
+    },
+    {
+      "actual": 100000.0,
+      "predicted": 75111.20338725462,
+      "residual": 24888.796612745384
+    },
+    {
+      "actual": 60000.0,
+      "predicted": 43240.65149098844,
+      "residual": 16759.348509011557
+    },
+    {
+      "actual": 95000.0,
+      "predicted": 81389.55543018202,
+      "residual": 13610.444569817977
+    },
+    {
+      "actual": 165000.0,
+      "predicted": 147366.06642489997,
+      "residual": 17633.933575100033
+    },
+    {
+      "actual": 75000.0,
+      "predicted": 38044.94926393335,
+      "residual": 36955.05073606665
+    },
+    {
+      "actual": 170000.0,
+      "predicted": 160726.37312591705,
+      "residual": 9273.626874082955
+    },
+    {
+      "actual": 185000.0,
+      "predicted": 153856.21205074457,
+      "residual": 31143.787949255435
+    },
+    {
+      "actual": 190000.0,
+      "predicted": 197207.52385249618,
+      "residual": -7207.523852496175
+    },
+    {
+      "actual": 105000.0,
+      "predicted": 67652.46893738885,
+      "residual": 37347.531062611146
+    },
+    {
+      "actual": 60000.0,
+      "predicted": 65601.61981092556,
+      "residual": -5601.619810925564
+    },
+    {
+      "actual": 95000.0,
+      "predicted": 75111.20338725462,
+      "residual": 19888.796612745384
+    },
+    {
+      "actual": 185000.0,
+      "predicted": 162783.18417478423,
+      "residual": 22216.815825215774
+    },
+    {
+      "actual": 195000.0,
+      "predicted": 203745.02274975437,
+      "residual": -8745.022749754367
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 55448.99525855039,
+      "residual": -448.99525855039246
+    },
+    {
+      "actual": 130000.0,
+      "predicted": 116079.06948518637,
+      "residual": 13920.930514813634
+    },
+    {
+      "actual": 170000.0,
+      "predicted": 154293.31588571216,
+      "residual": 15706.68411428784
+    },
+    {
+      "actual": 155000.0,
+      "predicted": 147525.76569603733,
+      "residual": 7474.234303962672
+    },
+    {
+      "actual": 155000.0,
+      "predicted": 136749.2679199169,
+      "residual": 18250.732080083108
+    },
+    {
+      "actual": 165000.0,
+      "predicted": 151059.08312063594,
+      "residual": 13940.916879364057
+    },
+    {
+      "actual": 185000.0,
+      "predicted": 157291.99368457147,
+      "residual": 27708.00631542853
+    },
+    {
+      "actual": 170000.0,
+      "predicted": 157987.67777313967,
+      "residual": 12012.322226860328
+    },
+    {
+      "actual": 70000.0,
+      "predicted": 52450.77664351766,
+      "residual": 17549.22335648234
+    },
+    {
+      "actual": 165000.0,
+      "predicted": 151898.11459535896,
+      "residual": 13101.885404641042
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 50379.73453910067,
+      "residual": 4620.2654608993325
+    },
+    {
+      "actual": 65000.0,
+      "predicted": 65759.04087814479,
+      "residual": -759.0408781447913
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 43240.65149098844,
+      "residual": 11759.348509011557
+    },
+    {
+      "actual": 160000.0,
+      "predicted": 154730.71621852112,
+      "residual": 5269.28378147888
+    },
+    {
+      "actual": 170000.0,
+      "predicted": 155762.66585849947,
+      "residual": 14237.334141500527
+    },
+    {
+      "actual": 75000.0,
+      "predicted": 63130.141758881975,
+      "residual": 11869.858241118025
+    },
+    {
+      "actual": 165000.0,
+      "predicted": 138949.96271544904,
+      "residual": 26050.037284550956
+    },
+    {
+      "actual": 120000.0,
+      "predicted": 89225.74137397506,
+      "residual": 30774.258626024937
+    },
+    {
+      "actual": 90000.0,
+      "predicted": 91951.87301914138,
+      "residual": -1951.8730191413779
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 153856.21205074457,
+      "residual": 26143.787949255435
+    },
+    {
+      "actual": 170000.0,
+      "predicted": 157025.0320351685,
+      "residual": 12974.967964831507
+    },
+    {
+      "actual": 160000.0,
+      "predicted": 138330.98311984283,
+      "residual": 21669.01688015717
+    },
+    {
+      "actual": 145000.0,
+      "predicted": 103410.73872408806,
+      "residual": 41589.26127591194
+    },
+    {
+      "actual": 140000.0,
+      "predicted": 133074.72451478778,
+      "residual": 6925.275485212216
+    },
+    {
+      "actual": 195000.0,
+      "predicted": 184174.36016377457,
+      "residual": 10825.639836225426
+    },
+    {
+      "actual": 115000.0,
+      "predicted": 80274.33512532315,
+      "residual": 34725.66487467685
+    },
+    {
+      "actual": 115000.0,
+      "predicted": 96952.65499624377,
+      "residual": 18047.34500375623
+    },
+    {
+      "actual": 195000.0,
+      "predicted": 171844.6435534719,
+      "residual": 23155.35644652811
+    },
+    {
+      "actual": 150000.0,
+      "predicted": 113728.16501017776,
+      "residual": 36271.83498982224
+    },
+    {
+      "actual": 65000.0,
+      "predicted": 52450.77664351766,
+      "residual": 12549.22335648234
+    },
+    {
+      "actual": 105000.0,
+      "predicted": 96937.70287339645,
+      "residual": 8062.297126603546
+    },
+    {
+      "actual": 200000.0,
+      "predicted": 186574.6805658338,
+      "residual": 13425.319434166187
+    },
+    {
+      "actual": 150000.0,
+      "predicted": 136523.10675194417,
+      "residual": 13476.893248055829
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 164678.6290585769,
+      "residual": 15321.370941423113
+    },
+    {
+      "actual": 190000.0,
+      "predicted": 158595.75426010764,
+      "residual": 31404.245739892358
+    },
+    {
+      "actual": 200000.0,
+      "predicted": 186285.24777887645,
+      "residual": 13714.752221123548
+    },
+    {
+      "actual": 100000.0,
+      "predicted": 83905.931652372,
+      "residual": 16094.068347627996
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 154983.12498990702,
+      "residual": 25016.875010092976
+    },
+    {
+      "actual": 210000.0,
+      "predicted": 193961.02518773987,
+      "residual": 16038.97481226013
+    },
+    {
+      "actual": 65000.0,
+      "predicted": 65309.920052457834,
+      "residual": -309.92005245783366
+    },
+    {
+      "actual": 60000.0,
+      "predicted": 60554.02905762778,
+      "residual": -554.0290576277766
+    },
+    {
+      "actual": 120000.0,
+      "predicted": 139176.02560550836,
+      "residual": -19176.02560550836
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 55615.406565911835,
+      "residual": -5615.406565911835
+    },
+    {
+      "actual": 169159.0,
+      "predicted": 260148.70183129283,
+      "residual": -90989.70183129283
+    },
+    {
+      "actual": 90249.0,
+      "predicted": 69585.46010106779,
+      "residual": 20663.539898932213
+    },
+    {
+      "actual": 120177.0,
+      "predicted": 140035.06738916063,
+      "residual": -19858.067389160627
+    },
+    {
+      "actual": 166375.0,
+      "predicted": 146073.29869537055,
+      "residual": 20301.701304629445
+    },
+    {
+      "actual": 103947.0,
+      "predicted": 174001.2199804939,
+      "residual": -70054.21998049389
+    },
+    {
+      "actual": 179180.0,
+      "predicted": 208174.01677550818,
+      "residual": -28994.01677550818
+    },
+    {
+      "actual": 175966.0,
+      "predicted": 177765.13594256784,
+      "residual": -1799.1359425678384
+    },
+    {
+      "actual": 114776.0,
+      "predicted": 132925.9211486692,
+      "residual": -18149.921148669207
+    },
+    {
+      "actual": 105725.0,
+      "predicted": 103805.95756189222,
+      "residual": 1919.0424381077755
+    },
+    {
+      "actual": 115920.0,
+      "predicted": 142892.07166339527,
+      "residual": -26972.07166339527
+    },
+    {
+      "actual": 51265.0,
+      "predicted": 50379.73453910067,
+      "residual": 885.2654608993325
+    },
+    {
+      "actual": 55538.0,
+      "predicted": 36200.434239176335,
+      "residual": 19337.565760823665
+    },
+    {
+      "actual": 193964.0,
+      "predicted": 167370.82593728532,
+      "residual": 26593.17406271468
+    },
+    {
+      "actual": 172955.0,
+      "predicted": 175539.33434043056,
+      "residual": -2584.3343404305633
+    },
+    {
+      "actual": 155414.0,
+      "predicted": 172144.41381824925,
+      "residual": -16730.413818249246
+    },
+    {
+      "actual": 154207.0,
+      "predicted": 162145.61117771338,
+      "residual": -7938.611177713377
+    },
+    {
+      "actual": 107895.0,
+      "predicted": 130680.19477427588,
+      "residual": -22785.19477427588
+    },
+    {
+      "actual": 138662.0,
+      "predicted": 152013.59224437946,
+      "residual": -13351.592244379455
+    },
+    {
+      "actual": 138286.0,
+      "predicted": 155273.08868651162,
+      "residual": -16987.08868651162
+    },
+    {
+      "actual": 181132.0,
+      "predicted": 168315.6425422465,
+      "residual": 12816.357457753504
+    },
+    {
+      "actual": 101186.0,
+      "predicted": 107076.89275715058,
+      "residual": -5890.892757150577
+    },
+    {
+      "actual": 104127.0,
+      "predicted": -28228.538760219002,
+      "residual": 132355.538760219
+    },
+    {
+      "actual": 152203.0,
+      "predicted": 166658.32801969047,
+      "residual": -14455.328019690467
+    },
+    {
+      "actual": 130275.0,
+      "predicted": 127170.10859351675,
+      "residual": 3104.8914064832497
+    },
+    {
+      "actual": 62807.0,
+      "predicted": 85201.30396743002,
+      "residual": -22394.303967430023
+    },
+    {
+      "actual": 158254.0,
+      "predicted": 221066.72706020507,
+      "residual": -62812.72706020507
+    },
+    {
+      "actual": 167207.0,
+      "predicted": 194936.05088232853,
+      "residual": -27729.050882328534
+    },
+    {
+      "actual": 139413.0,
+      "predicted": 147628.05822103773,
+      "residual": -8215.058221037732
+    },
+    {
+      "actual": 119419.0,
+      "predicted": 154847.37899993244,
+      "residual": -35428.378999932436
+    },
+    {
+      "actual": 193746.0,
+      "predicted": 182521.9571844607,
+      "residual": 11224.042815539287
+    },
+    {
+      "actual": 177177.0,
+      "predicted": 152385.3522619193,
+      "residual": 24791.647738080705
+    },
+    {
+      "actual": 179987.0,
+      "predicted": 180065.44084197353,
+      "residual": -78.4408419735264
+    },
+    {
+      "actual": 107718.0,
+      "predicted": 106577.76140002464,
+      "residual": 1140.2385999753606
+    },
+    {
+      "actual": 123386.0,
+      "predicted": 137470.35857856274,
+      "residual": -14084.358578562737
+    },
+    {
+      "actual": 168906.0,
+      "predicted": 197846.62803689647,
+      "residual": -28940.628036896465
+    },
+    {
+      "actual": 186610.0,
+      "predicted": 178979.0991743442,
+      "residual": 7630.900825655786
+    },
+    {
+      "actual": 143814.0,
+      "predicted": 148531.91954208235,
+      "residual": -4717.919542082353
+    },
+    {
+      "actual": 174726.0,
+      "predicted": 197880.45587418997,
+      "residual": -23154.455874189967
+    },
+    {
+      "actual": 150534.0,
+      "predicted": 174448.35520630796,
+      "residual": -23914.355206307955
+    },
+    {
+      "actual": 107906.0,
+      "predicted": 95631.0513556872,
+      "residual": 12274.948644312797
+    },
+    {
+      "actual": 103282.0,
+      "predicted": 113377.24809315661,
+      "residual": -10095.24809315661
+    },
+    {
+      "actual": 172925.0,
+      "predicted": 182276.07398088486,
+      "residual": -9351.07398088486
+    },
+    {
+      "actual": 183417.0,
+      "predicted": 184376.879607443,
+      "residual": -959.8796074429993
+    },
+    {
+      "actual": 110000.0,
+      "predicted": 97843.43815422826,
+      "residual": 12156.561845771736
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 63465.0597638872,
+      "residual": -13465.059763887199
+    },
+    {
+      "actual": 70000.0,
+      "predicted": 80747.3147284966,
+      "residual": -10747.314728496596
+    },
+    {
+      "actual": 45000.0,
+      "predicted": 58503.973958241986,
+      "residual": -13503.973958241986
+    },
+    {
+      "actual": 131547.0,
+      "predicted": 127170.10859351675,
+      "residual": 4376.89140648325
+    },
+    {
+      "actual": 192292.0,
+      "predicted": 163952.0420696789,
+      "residual": 28339.957930321107
+    },
+    {
+      "actual": 158966.0,
+      "predicted": 221066.72706020507,
+      "residual": -62100.72706020507
+    },
+    {
+      "actual": 167924.0,
+      "predicted": 194936.05088232853,
+      "residual": -27012.050882328534
+    },
+    {
+      "actual": 140010.0,
+      "predicted": 147628.05822103773,
+      "residual": -7618.058221037732
+    },
+    {
+      "actual": 119918.0,
+      "predicted": 139641.05900765606,
+      "residual": -19723.059007656062
+    },
+    {
+      "actual": 177862.0,
+      "predicted": 152385.3522619193,
+      "residual": 25476.647738080705
+    },
+    {
+      "actual": 179756.0,
+      "predicted": 180065.44084197353,
+      "residual": -309.4408419735264
+    },
+    {
+      "actual": 108267.0,
+      "predicted": 106577.76140002464,
+      "residual": 1689.2385999753606
+    },
+    {
+      "actual": 132638.0,
+      "predicted": 127170.10859351675,
+      "residual": 5467.89140648325
+    },
+    {
+      "actual": 191239.0,
+      "predicted": 209990.3236660019,
+      "residual": -18751.323666001903
+    },
+    {
+      "actual": 185038.0,
+      "predicted": 171033.71389099327,
+      "residual": 14004.28610900673
+    },
+    {
+      "actual": 136449.0,
+      "predicted": 165089.7147570086,
+      "residual": -28640.714757008594
+    },
+    {
+      "actual": 151670.0,
+      "predicted": 161557.59145692713,
+      "residual": -9887.591456927126
+    },
+    {
+      "actual": 167015.0,
+      "predicted": 156415.55002341163,
+      "residual": 10599.449976588367
+    },
+    {
+      "actual": 190596.0,
+      "predicted": 188537.20615986292,
+      "residual": 2058.7938401370775
+    },
+    {
+      "actual": 148727.0,
+      "predicted": 166094.4865824494,
+      "residual": -17367.486582449405
+    },
+    {
+      "actual": 83577.0,
+      "predicted": 91829.1293286432,
+      "residual": -8252.129328643205
+    },
+    {
+      "actual": 192211.0,
+      "predicted": 182263.31461707945,
+      "residual": 9947.68538292055
+    },
+    {
+      "actual": 144647.0,
+      "predicted": 175397.10600686562,
+      "residual": -30750.106006865622
+    },
+    {
+      "actual": 121120.0,
+      "predicted": 139641.05900765606,
+      "residual": -18521.059007656062
+    },
+    {
+      "actual": 121432.0,
+      "predicted": 139641.05900765606,
+      "residual": -18209.059007656062
+    },
+    {
+      "actual": 63789.0,
+      "predicted": 65759.04087814479,
+      "residual": -1970.0408781447913
+    },
+    {
+      "actual": 100000.0,
+      "predicted": 82077.20209142636,
+      "residual": 17922.797908573644
+    },
+    {
+      "actual": 200000.0,
+      "predicted": 162186.45902589452,
+      "residual": 37813.540974105475
+    },
+    {
+      "actual": 60000.0,
+      "predicted": 63202.08464946807,
+      "residual": -3202.0846494680736
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 61055.691723889206,
+      "residual": -11055.691723889206
+    },
+    {
+      "actual": 160000.0,
+      "predicted": 161800.96334358328,
+      "residual": -1800.9633435832802
+    },
+    {
+      "actual": 120000.0,
+      "predicted": 137869.52575468575,
+      "residual": -17869.525754685747
+    },
+    {
+      "actual": 32000.0,
+      "predicted": 38749.013953416375,
+      "residual": -6749.013953416375
+    },
+    {
+      "actual": 70000.0,
+      "predicted": 91060.4725724759,
+      "residual": -21060.472572475905
+    },
+    {
+      "actual": 140000.0,
+      "predicted": 147990.24350110185,
+      "residual": -7990.243501101853
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 70859.94192674826,
+      "residual": -15859.941926748259
+    },
+    {
+      "actual": 70000.0,
+      "predicted": 79102.18997263792,
+      "residual": -9102.18997263792
+    },
+    {
+      "actual": 33000.0,
+      "predicted": 41261.85129245673,
+      "residual": -8261.851292456733
+    },
+    {
+      "actual": 135000.0,
+      "predicted": 135152.91270913254,
+      "residual": -152.91270913253538
+    },
+    {
+      "actual": 100000.0,
+      "predicted": 114609.61381229875,
+      "residual": -14609.613812298747
+    },
+    {
+      "actual": 70000.0,
+      "predicted": 86355.76544710831,
+      "residual": -16355.765447108308
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 177800.35715044825,
+      "residual": 2199.6428495517466
+    },
+    {
+      "actual": 30000.0,
+      "predicted": 26434.162080876296,
+      "residual": 3565.8379191237036
+    },
+    {
+      "actual": 70000.0,
+      "predicted": 76172.46373274527,
+      "residual": -6172.463732745266
+    },
+    {
+      "actual": 100000.0,
+      "predicted": 113386.43516834988,
+      "residual": -13386.435168349883
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 66083.60305163008,
+      "residual": -11083.603051630082
+    },
+    {
+      "actual": 70000.0,
+      "predicted": 85551.70065025636,
+      "residual": -15551.70065025636
+    },
+    {
+      "actual": 90000.0,
+      "predicted": 101942.93374451878,
+      "residual": -11942.933744518785
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 175802.6650072534,
+      "residual": 4197.33499274659
+    },
+    {
+      "actual": 35000.0,
+      "predicted": 31608.25013643154,
+      "residual": 3391.7498635684606
+    },
+    {
+      "actual": 30000.0,
+      "predicted": 26557.95600833674,
+      "residual": 3442.0439916632604
+    },
+    {
+      "actual": 160000.0,
+      "predicted": 170245.23753908626,
+      "residual": -10245.237539086258
+    },
+    {
+      "actual": 130000.0,
+      "predicted": 139338.7763400355,
+      "residual": -9338.776340035489
+    },
+    {
+      "actual": 25000.0,
+      "predicted": 26434.162080876296,
+      "residual": -1434.1620808762964
+    },
+    {
+      "actual": 60000.0,
+      "predicted": 63149.70000527124,
+      "residual": -3149.700005271239
+    },
+    {
+      "actual": 130000.0,
+      "predicted": 154085.58894361625,
+      "residual": -24085.588943616254
+    },
+    {
+      "actual": 45000.0,
+      "predicted": 39509.90101126046,
+      "residual": 5490.098988739541
+    },
+    {
+      "actual": 150000.0,
+      "predicted": 172209.76070051896,
+      "residual": -22209.760700518964
+    },
+    {
+      "actual": 25000.0,
+      "predicted": 26557.95600833674,
+      "residual": -1557.9560083367396
+    },
+    {
+      "actual": 95000.0,
+      "predicted": 114114.08323495579,
+      "residual": -19114.08323495579
+    },
+    {
+      "actual": 26000.0,
+      "predicted": 26434.162080876296,
+      "residual": -434.1620808762964
+    },
+    {
+      "actual": 168000.0,
+      "predicted": 174137.8923957788,
+      "residual": -6137.892395778792
+    },
+    {
+      "actual": 162000.0,
+      "predicted": 170245.23753908626,
+      "residual": -8245.237539086258
+    },
+    {
+      "actual": 68000.0,
+      "predicted": 83326.89412087318,
+      "residual": -15326.894120873185
+    },
+    {
+      "actual": 127000.0,
+      "predicted": 132491.97176762205,
+      "residual": -5491.971767622046
+    },
+    {
+      "actual": 125000.0,
+      "predicted": 143388.38564707083,
+      "residual": -18388.385647070827
+    },
+    {
+      "actual": 152000.0,
+      "predicted": 151201.37541847513,
+      "residual": 798.6245815248694
+    },
+    {
+      "actual": 85000.0,
+      "predicted": 94726.06967988634,
+      "residual": -9726.069679886336
+    },
+    {
+      "actual": 101000.0,
+      "predicted": 101942.93374451878,
+      "residual": -942.9337445187848
+    },
+    {
+      "actual": 91000.0,
+      "predicted": 76955.67545491294,
+      "residual": 14044.32454508706
+    },
+    {
+      "actual": 92000.0,
+      "predicted": 116278.73493508971,
+      "residual": -24278.734935089713
+    },
+    {
+      "actual": 77000.0,
+      "predicted": 93363.6627907434,
+      "residual": -16363.662790743401
+    },
+    {
+      "actual": 104000.0,
+      "predicted": 101942.93374451878,
+      "residual": 2057.066255481215
+    },
+    {
+      "actual": 25000.0,
+      "predicted": 27849.293910925975,
+      "residual": -2849.293910925975
+    },
+    {
+      "actual": 183000.0,
+      "predicted": 181616.18772262405,
+      "residual": 1383.8122773759533
+    },
+    {
+      "actual": 80000.0,
+      "predicted": 115227.90455871145,
+      "residual": -35227.90455871145
+    },
+    {
+      "actual": 105000.0,
+      "predicted": 142234.02941392479,
+      "residual": -37234.029413924785
+    },
+    {
+      "actual": 60000.0,
+      "predicted": 70753.18032699986,
+      "residual": -10753.180326999864
+    },
+    {
+      "actual": 32000.0,
+      "predicted": 35986.7581403146,
+      "residual": -3986.758140314603
+    },
+    {
+      "actual": 45000.0,
+      "predicted": 58348.96821313095,
+      "residual": -13348.968213130953
+    },
+    {
+      "actual": 90000.0,
+      "predicted": 125299.40765513456,
+      "residual": -35299.407655134564
+    },
+    {
+      "actual": 42000.0,
+      "predicted": 52305.22232803586,
+      "residual": -10305.22232803586
+    },
+    {
+      "actual": 32000.0,
+      "predicted": 34356.09797005239,
+      "residual": -2356.0979700523894
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 51326.00256708381,
+      "residual": 3673.9974329161923
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 49590.47794376151,
+      "residual": 409.52205623849295
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 51973.11266602506,
+      "residual": 3026.8873339749407
+    },
+    {
+      "actual": 48000.0,
+      "predicted": 39571.44690107484,
+      "residual": 8428.553098925157
+    },
+    {
+      "actual": 135000.0,
+      "predicted": 147376.21604921692,
+      "residual": -12376.21604921692
+    },
+    {
+      "actual": 30000.0,
+      "predicted": 34414.93062949623,
+      "residual": -4414.93062949623
+    },
+    {
+      "actual": 80000.0,
+      "predicted": 105207.01824956597,
+      "residual": -25207.01824956597
+    },
+    {
+      "actual": 250000.0,
+      "predicted": 182678.87264062488,
+      "residual": 67321.12735937512
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 58795.369248955045,
+      "residual": -8795.369248955045
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 49666.32601728593,
+      "residual": 333.67398271407
+    },
+    {
+      "actual": 110000.0,
+      "predicted": 94229.28224460245,
+      "residual": 15770.717755397549
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 74995.37240230688,
+      "residual": -19995.37240230688
+    },
+    {
+      "actual": 140000.0,
+      "predicted": 142976.24616968003,
+      "residual": -2976.246169680031
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 40084.007172286045,
+      "residual": 14915.992827713955
+    },
+    {
+      "actual": 60000.0,
+      "predicted": 66737.09001267958,
+      "residual": -6737.090012679575
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 69776.71342624468,
+      "residual": -14776.713426244678
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 34799.75686544273,
+      "residual": 20200.24313455727
+    },
+    {
+      "actual": 60000.0,
+      "predicted": 60416.64151198068,
+      "residual": -416.641511980677
+    },
+    {
+      "actual": 160000.0,
+      "predicted": 142726.1228164595,
+      "residual": 17273.87718354049
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 48978.532138446346,
+      "residual": 6021.467861553654
+    },
+    {
+      "actual": 185000.0,
+      "predicted": 171685.55891642184,
+      "residual": 13314.44108357816
+    },
+    {
+      "actual": 130000.0,
+      "predicted": 124907.74629823281,
+      "residual": 5092.253701767186
+    },
+    {
+      "actual": 65000.0,
+      "predicted": 57354.69340222259,
+      "residual": 7645.3065977774095
+    },
+    {
+      "actual": 160000.0,
+      "predicted": 163606.4746499553,
+      "residual": -3606.4746499552857
+    },
+    {
+      "actual": 120000.0,
+      "predicted": 100438.85391040519,
+      "residual": 19561.14608959481
+    },
+    {
+      "actual": 25000.0,
+      "predicted": 15398.78058935958,
+      "residual": 9601.21941064042
+    },
+    {
+      "actual": 65000.0,
+      "predicted": 57320.21890171175,
+      "residual": 7679.781098288251
+    },
+    {
+      "actual": 40000.0,
+      "predicted": 22609.64716175408,
+      "residual": 17390.35283824592
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 163606.4746499553,
+      "residual": 16393.525350044714
+    },
+    {
+      "actual": 75000.0,
+      "predicted": 65420.339825446485,
+      "residual": 9579.660174553515
+    },
+    {
+      "actual": 100000.0,
+      "predicted": 123006.0778193411,
+      "residual": -23006.077819341095
+    },
+    {
+      "actual": 45000.0,
+      "predicted": 38640.04525935161,
+      "residual": 6359.954740648391
+    },
+    {
+      "actual": 185000.0,
+      "predicted": 163606.4746499553,
+      "residual": 21393.525350044714
+    },
+    {
+      "actual": 185000.0,
+      "predicted": 159860.26097563677,
+      "residual": 25139.739024363225
+    },
+    {
+      "actual": 120000.0,
+      "predicted": 97053.04274529847,
+      "residual": 22946.957254701527
+    },
+    {
+      "actual": 70000.0,
+      "predicted": 57320.21890171175,
+      "residual": 12679.781098288251
+    },
+    {
+      "actual": 120000.0,
+      "predicted": 123032.27276910399,
+      "residual": -3032.272769103991
+    },
+    {
+      "actual": 40000.0,
+      "predicted": 54699.597964788554,
+      "residual": -14699.597964788554
+    },
+    {
+      "actual": 35000.0,
+      "predicted": 28583.41495682369,
+      "residual": 6416.58504317631
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 89789.03792328783,
+      "residual": -39789.03792328783
+    },
+    {
+      "actual": 35000.0,
+      "predicted": 34414.93062949623,
+      "residual": 585.0693705037702
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 72642.28052740893,
+      "residual": -22642.280527408933
+    },
+    {
+      "actual": 160000.0,
+      "predicted": 161146.2217521367,
+      "residual": -1146.221752136713
+    },
+    {
+      "actual": 70000.0,
+      "predicted": 93813.54769711453,
+      "residual": -23813.547697114525
+    },
+    {
+      "actual": 130000.0,
+      "predicted": 147024.9280576806,
+      "residual": -17024.928057680605
+    },
+    {
+      "actual": 80000.0,
+      "predicted": 116000.98457705765,
+      "residual": -36000.98457705765
+    },
+    {
+      "actual": 75000.0,
+      "predicted": 117083.41671701358,
+      "residual": -42083.41671701358
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 137826.16554147308,
+      "residual": 42173.83445852692
+    },
+    {
+      "actual": 110000.0,
+      "predicted": 111786.21425018436,
+      "residual": -1786.2142501843628
+    },
+    {
+      "actual": 75000.0,
+      "predicted": 106840.80376909324,
+      "residual": -31840.80376909324
+    },
+    {
+      "actual": 35000.0,
+      "predicted": 55356.61754202959,
+      "residual": -20356.61754202959
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 183313.6791857935,
+      "residual": -3313.6791857935023
+    },
+    {
+      "actual": 35000.0,
+      "predicted": 30729.399667892838,
+      "residual": 4270.600332107162
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 85064.29253376811,
+      "residual": -30064.292533768108
+    },
+    {
+      "actual": 75000.0,
+      "predicted": 71481.8671378817,
+      "residual": 3518.1328621183056
+    },
+    {
+      "actual": 170000.0,
+      "predicted": 167731.4152453139,
+      "residual": 2268.584754686104
+    },
+    {
+      "actual": 150000.0,
+      "predicted": 168784.63428633637,
+      "residual": -18784.634286336368
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 83396.45426829974,
+      "residual": -33396.45426829974
+    },
+    {
+      "actual": 140000.0,
+      "predicted": 143696.1947462319,
+      "residual": -3696.194746231893
+    },
+    {
+      "actual": 90000.0,
+      "predicted": 81738.31177317048,
+      "residual": 8261.688226829516
+    },
+    {
+      "actual": 35000.0,
+      "predicted": 55398.925738333026,
+      "residual": -20398.925738333026
+    },
+    {
+      "actual": 120000.0,
+      "predicted": 142089.26963401423,
+      "residual": -22089.26963401423
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 172957.93630835484,
+      "residual": 7042.063691645162
+    },
+    {
+      "actual": 75000.0,
+      "predicted": 72019.48029155168,
+      "residual": 2980.5197084483225
+    },
+    {
+      "actual": 55000.0,
+      "predicted": 96147.06413408578,
+      "residual": -41147.064134085784
+    },
+    {
+      "actual": 80000.0,
+      "predicted": 88768.5551003695,
+      "residual": -8768.5551003695
+    },
+    {
+      "actual": 45000.0,
+      "predicted": 64282.84438066301,
+      "residual": -19282.84438066301
+    },
+    {
+      "actual": 130000.0,
+      "predicted": 128425.8479373327,
+      "residual": 1574.152062667301
+    },
+    {
+      "actual": 35000.0,
+      "predicted": 47512.26807935978,
+      "residual": -12512.268079359783
+    },
+    {
+      "actual": 200000.0,
+      "predicted": 168794.66413164954,
+      "residual": 31205.335868350463
+    },
+    {
+      "actual": 50000.0,
+      "predicted": 51345.12399959122,
+      "residual": -1345.1239995912183
+    },
+    {
+      "actual": 140000.0,
+      "predicted": 147089.1502400774,
+      "residual": -7089.150240077404
+    }
+  ],
+  "artifact_sha256": "a6a3f71e182754941ad9dc2468a499b3633e60d5c278271ec30e76720819d1fd",
+  "dataset_sha256": "5a12c2fabe461e3ede983613ca25dc47fe094cfed8cf2f405527aef194f8b9f6",
+  "original_audit": {
+    "scikit_learn_version": "1.6.1",
+    "feature_order": [
+      "Age",
+      "Gender",
+      "Education Level",
+      "Job Title",
+      "Years of Experience"
+    ],
+    "degree": 3,
+    "include_bias": true,
+    "expanded_features": 56,
+    "estimator_inputs": 56,
+    "refit_prediction_max_absolute_difference": 7.354281842708588e-05,
+    "test_profiles_also_in_training": 1140,
+    "notebook_split_metrics_with_leakage": {
+      "r2": 0.8474130590393425,
+      "mae": 14613.275861945767,
+      "rmse": 20186.935741342528,
+      "training_samples": 5363,
+      "test_samples": 1341
+    },
+    "original_label_classes": {
+      "Gender": [
+        "Female",
+        "Male",
+        "Other",
+        null
+      ],
+      "Education Level": [
+        "Bachelor's",
+        "Bachelor's Degree",
+        "High School",
+        "Master's",
+        "Master's Degree",
+        "PhD",
+        "phD",
+        null
+      ],
+      "Job Title": [
+        "Account Manager",
+        "Accountant",
+        "Administrative Assistant",
+        "Back end Developer",
+        "Business Analyst",
+        "Business Development Manager",
+        "Business Intelligence Analyst",
+        "CEO",
+        "Chief Data Officer",
+        "Chief Technology Officer",
+        "Content Marketing Manager",
+        "Copywriter",
+        "Creative Director",
+        "Customer Service Manager",
+        "Customer Service Rep",
+        "Customer Service Representative",
+        "Customer Success Manager",
+        "Customer Success Rep",
+        "Data Analyst",
+        "Data Entry Clerk",
+        "Data Scientist",
+        "Delivery Driver",
+        "Developer",
+        "Digital Content Producer",
+        "Digital Marketing Manager",
+        "Digital Marketing Specialist",
+        "Director",
+        "Director of Business Development",
+        "Director of Data Science",
+        "Director of Engineering",
+        "Director of Finance",
+        "Director of HR",
+        "Director of Human Capital",
+        "Director of Human Resources",
+        "Director of Marketing",
+        "Director of Operations",
+        "Director of Product Management",
+        "Director of Sales",
+        "Director of Sales and Marketing",
+        "Event Coordinator",
+        "Financial Advisor",
+        "Financial Analyst",
+        "Financial Manager",
+        "Front End Developer",
+        "Front end Developer",
+        "Full Stack Engineer",
+        "Graphic Designer",
+        "HR Generalist",
+        "HR Manager",
+        "Help Desk Analyst",
+        "Human Resources Coordinator",
+        "Human Resources Director",
+        "Human Resources Manager",
+        "IT Manager",
+        "IT Support",
+        "IT Support Specialist",
+        "Junior Account Manager",
+        "Junior Accountant",
+        "Junior Advertising Coordinator",
+        "Junior Business Analyst",
+        "Junior Business Development Associate",
+        "Junior Business Operations Analyst",
+        "Junior Copywriter",
+        "Junior Customer Support Specialist",
+        "Junior Data Analyst",
+        "Junior Data Scientist",
+        "Junior Designer",
+        "Junior Developer",
+        "Junior Financial Advisor",
+        "Junior Financial Analyst",
+        "Junior HR Coordinator",
+        "Junior HR Generalist",
+        "Junior Marketing Analyst",
+        "Junior Marketing Coordinator",
+        "Junior Marketing Manager",
+        "Junior Marketing Specialist",
+        "Junior Operations Analyst",
+        "Junior Operations Coordinator",
+        "Junior Operations Manager",
+        "Junior Product Manager",
+        "Junior Project Manager",
+        "Junior Recruiter",
+        "Junior Research Scientist",
+        "Junior Sales Associate",
+        "Junior Sales Representative",
+        "Junior Social Media Manager",
+        "Junior Social Media Specialist",
+        "Junior Software Developer",
+        "Junior Software Engineer",
+        "Junior UX Designer",
+        "Junior Web Designer",
+        "Junior Web Developer",
+        "Juniour HR Coordinator",
+        "Juniour HR Generalist",
+        "Marketing Analyst",
+        "Marketing Coordinator",
+        "Marketing Director",
+        "Marketing Manager",
+        "Marketing Specialist",
+        "Network Engineer",
+        "Office Manager",
+        "Operations Analyst",
+        "Operations Director",
+        "Operations Manager",
+        "Principal Engineer",
+        "Principal Scientist",
+        "Product Designer",
+        "Product Manager",
+        "Product Marketing Manager",
+        "Project Engineer",
+        "Project Manager",
+        "Public Relations Manager",
+        "Receptionist",
+        "Recruiter",
+        "Research Director",
+        "Research Scientist",
+        "Sales Associate",
+        "Sales Director",
+        "Sales Executive",
+        "Sales Manager",
+        "Sales Operations Manager",
+        "Sales Representative",
+        "Senior Account Executive",
+        "Senior Account Manager",
+        "Senior Accountant",
+        "Senior Business Analyst",
+        "Senior Business Development Manager",
+        "Senior Consultant",
+        "Senior Data Analyst",
+        "Senior Data Engineer",
+        "Senior Data Scientist",
+        "Senior Engineer",
+        "Senior Financial Advisor",
+        "Senior Financial Analyst",
+        "Senior Financial Manager",
+        "Senior Graphic Designer",
+        "Senior HR Generalist",
+        "Senior HR Manager",
+        "Senior HR Specialist",
+        "Senior Human Resources Coordinator",
+        "Senior Human Resources Manager",
+        "Senior Human Resources Specialist",
+        "Senior IT Consultant",
+        "Senior IT Project Manager",
+        "Senior IT Support Specialist",
+        "Senior Manager",
+        "Senior Marketing Analyst",
+        "Senior Marketing Coordinator",
+        "Senior Marketing Director",
+        "Senior Marketing Manager",
+        "Senior Marketing Specialist",
+        "Senior Operations Analyst",
+        "Senior Operations Coordinator",
+        "Senior Operations Manager",
+        "Senior Product Designer",
+        "Senior Product Development Manager",
+        "Senior Product Manager",
+        "Senior Product Marketing Manager",
+        "Senior Project Coordinator",
+        "Senior Project Engineer",
+        "Senior Project Manager",
+        "Senior Quality Assurance Analyst",
+        "Senior Research Scientist",
+        "Senior Researcher",
+        "Senior Sales Manager",
+        "Senior Sales Representative",
+        "Senior Scientist",
+        "Senior Software Architect",
+        "Senior Software Developer",
+        "Senior Software Engineer",
+        "Senior Training Specialist",
+        "Senior UX Designer",
+        "Social M",
+        "Social Media Man",
+        "Social Media Manager",
+        "Social Media Specialist",
+        "Software Developer",
+        "Software Engineer",
+        "Software Engineer Manager",
+        "Software Manager",
+        "Software Project Manager",
+        "Strategy Consultant",
+        "Supply Chain Analyst",
+        "Supply Chain Manager",
+        "Technical Recruiter",
+        "Technical Support Specialist",
+        "Technical Writer",
+        "Training Specialist",
+        "UX Designer",
+        "UX Researcher",
+        "VP of Finance",
+        "VP of Operations",
+        "Web Developer",
+        null
+      ]
+    }
+  }
+}
